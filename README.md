@@ -57,3 +57,34 @@ Angular CLI does not come with an end-to-end testing framework by default. You c
 ## Additional Resources
 
 For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+
+
+src/app/
+├── core/               # Serviços globais, guardas, interceptors
+│   ├── services/
+│   │   ├── auth.service.ts
+│   │   ├── product.service.ts
+│   │   └── cart.service.ts
+│   └── guards/
+│       ├── auth.guard.ts
+│       └── admin.guard.ts
+├── shared/             # Componentes reutilizáveis
+│   ├── components/
+│   │   ├── header/
+│   │   ├── footer/
+│   │   ├── product-card/
+│   │   └── language-switch/
+│   └── models/
+│       ├── user.model.ts
+│       └── product.model.ts
+├── features/
+│   ├── auth/
+│   │   ├── login/
+│   │   └── register/
+│   ├── catalog/
+│   ├── admin/
+│   │   ├── product-form/
+│   │   └── user-form/
+│   ├── cart/
+│   └── checkout/
+└── app-routing.module.ts

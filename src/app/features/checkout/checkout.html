@@ -1,0 +1,23 @@
+<form class="checkout-form" (ngSubmit)="submit()">
+  <mat-form-field appearance="fill">
+    <mat-label>Nome no cartão</mat-label>
+    <input matInput name="cardName" [(ngModel)]="cardName" required>
+  </mat-form-field>
+
+  <mat-form-field appearance="fill">
+    <mat-label>Número do cartão</mat-label>
+    <input matInput name="cardNumber" [(ngModel)]="cardNumber" required>
+  </mat-form-field>
+
+  <mat-form-field appearance="fill">
+    <mat-label>Validade (MM/AA)</mat-label>
+    <input matInput name="expiry" [(ngModel)]="expiry" required>
+  </mat-form-field>
+
+  <mat-form-field appearance="fill">
+    <mat-label>CVV</mat-label>
+    <input matInput name="cvv" [(ngModel)]="cvv" required>
+  </mat-form-field>
+
+  <button mat-raised-button color="primary" type="submit">Pagar</button>
+</form>

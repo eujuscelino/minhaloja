@@ -1,0 +1,19 @@
+<form (ngSubmit)="submit()">
+  <mat-form-field appearance="fill">
+    <mat-label>Nome</mat-label>
+    <input matInput name="name" [(ngModel)]="name" required>
+  </mat-form-field>
+
+  <mat-form-field appearance="fill">
+    <mat-label>Email</mat-label>
+    <input matInput name="email" [(ngModel)]="email" required>
+  </mat-form-field>
+
+  <mat-form-field appearance="fill">
+    <mat-label>Senha</mat-label>
+    <input matInput name="password" [(ngModel)]="password" type="password" required>
+  </mat-form-field>
+
+  <button mat-raised-button color="primary" type="submit">Criar Conta</button>
+  <p class="error" *ngIf="error">{{ error }}</p>
+</form>

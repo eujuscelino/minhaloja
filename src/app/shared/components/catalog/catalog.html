@@ -1,0 +1,10 @@
+<div class="catalog-grid">
+  <app-product-card
+    *ngFor="let p of products()"
+    [product]="p"
+    [isAdmin]="isAdmin()"
+    (add)="onAdd($event)"
+    (edit)="onEdit($event)"
+    (remove)="onRemove($event)">
+  </app-product-card>
+</div>

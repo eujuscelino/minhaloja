@@ -1,0 +1,33 @@
+<mat-list>
+  <mat-list-item *ngFor="let p of cartService.cart()" class="cart-item">
+    <!-- Lado esquerdo: título e preço -->
+    <div class="item-left">
+      <h4 matLine>{{ p.title }}</h4>
+      <p matLine>{{ p.price | currency:'BRL' }}</p>
+    </div>
+
+    <!-- Lado direito: controles -->
+    <div class="item-right">
+      <button mat-mini-fab color="primary" (click)="decrease(p)">
+        <mat-icon>remove</mat-icon>
+      </button>
+
+      <span class="quantity">{{ p.quantity }}</span>
+
+      <button mat-mini-fab color="primary" (click)="increase(p)">
+        <mat-icon>add</mat-icon>
+      </button>
+
+      <button mat-icon-button color="warn" (click)="remove(p)">
+        <mat-icon>delete</mat-icon>
+      </button>
+    </div>
+  </mat-list-item>
+</mat-list>
+
+<div class="cart-footer">
+  <p>Total: <strong>{{ total | currency:'BRL' }}</strong></p>
+  <button mat-raised-button color="primary" (click)="checkout()" [disabled]="cartService.cart().length === 0">
+    Concluir Compra
+  </button>
+</div>

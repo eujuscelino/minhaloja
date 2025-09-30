@@ -1,0 +1,22 @@
+<header>
+  <nav>
+    <div class="left">
+      <a routerLink="/catalog">Catálogo de Filmes</a>
+    </div>
+
+    <div class="right">
+      <a routerLink="/cart">
+        <mat-icon>shopping_cart</mat-icon>
+        Carrinho
+        <span class="badge" *ngIf="cartService.cartCount() > 0">{{ cartService.cartCount() }}</span>
+      </a>
+
+      <a routerLink="/admin/product" *ngIf="authService.isAdmin()">Admin</a>
+
+      <button (click)="toggleLanguage()">{{ language() }}</button>
+
+      <button *ngIf="!authService.isLoggedIn()" routerLink="/auth/login">Login</button>
+      <button *ngIf="authService.isLoggedIn()" (click)="logout()">Logout</button>
+    </div>
+  </nav>
+</header>

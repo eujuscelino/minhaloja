@@ -1,0 +1,26 @@
+<form class="product-form" (ngSubmit)="submit()">
+  <mat-form-field appearance="fill">
+    <mat-label>Título</mat-label>
+    <input matInput name="title" [(ngModel)]="product().title" required>
+  </mat-form-field>
+
+  <mat-form-field appearance="fill">
+    <mat-label>Descrição</mat-label>
+    <textarea matInput name="description" rows="4" [(ngModel)]="product().description"></textarea>
+  </mat-form-field>
+
+  <mat-form-field appearance="fill">
+    <mat-label>Preço</mat-label>
+    <input matInput name="price" type="number" [(ngModel)]="product().price" required>
+  </mat-form-field>
+
+  <mat-form-field appearance="fill">
+    <mat-label>Quantidade</mat-label>
+    <input matInput name="quantity" type="number" [(ngModel)]="product().quantity" required>
+  </mat-form-field>
+
+  <input type="file" (change)="onFileChange($event)">
+  <img *ngIf="preview" [src]="preview" class="preview">
+
+  <button mat-raised-button color="primary" type="submit">Salvar</button>
+</form>
